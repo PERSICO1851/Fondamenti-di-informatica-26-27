@@ -215,7 +215,17 @@ from tree import BinaryTree
 # figlio. Un albero vuoto restituisce 0. Non modificare l'albero.
 # Esempio: 10 ha figli 5 e 8; 8 ha solo il figlio destro 7. Risultato: 1.
 def conta_un_figlio(nodo: BinaryTree | None) -> int:
-    pass
+    nodi = 0
+    if nodo is None:
+        return 0
+    if nodo.left != None and nodo.right != None:
+        return 0 + conta_un_figlio(nodo.left) + conta_un_figlio(nodo.right)
+    if nodo.left != None and nodo.right is None:
+        return 1 + conta_un_figlio(nodo.left)
+    if nodo.right != None and nodo.left is None:
+        return 1 + conta_un_figlio(nodo.right)
+
+    return nodi
 
 # ESERCIZIO 14
 # Si definisca una funzione ricorsiva che restituisce la lista dei valori
@@ -223,7 +233,15 @@ def conta_un_figlio(nodo: BinaryTree | None) -> int:
 # Per un albero vuoto restituire []. Non modificare l'albero.
 # Esempio: 10 ha figli 5 e 8; 8 ha solo il figlio destro 7. Risultato: [5,7].
 def valori_foglie_binario(nodo: BinaryTree | None) -> list[int]:
-    pass
+    if nodo is None:
+        return []
+    lista = []
+    if nodo.left is None and nodo.right is None:
+        lista.append(nodo.value)
+    else:
+        lista.extend(valori_foglie_binario(nodo.left))
+        lista.extend(valori_foglie_binario(nodo.right))
+    return lista
 
 def test_binari():
     a = BinaryTree(10, BinaryTree(5), BinaryTree(8, None, BinaryTree(7)))
@@ -278,8 +296,13 @@ from typing import List, Tuple
 # e sottoliste, ritorna una lista contenente tutti i valori. Ad esempio:
 # [1, [2, 3]] => [1, 2, 3] e [1, [2, [3, 4]]] => [1, 2, 3, 4]
 def flatten_list(elements: list) -> list:
-    pass
-
+    lista = []
+    for elementi in elements:
+        if type(elementi) == list:
+            lista.extend(flatten_list(elementi))
+        else:
+            lista.append(elementi)
+    return lista 
 # ESERCIZIO 16
 # I numeri di Tribonacci sono come i numeri di Fibonacci, ma ogni numero è funzione dei tre numeri
 # di Tribonacci precedenti (anziché solo dei due precedenti come in Fibonacci).
@@ -288,43 +311,64 @@ def flatten_list(elements: list) -> list:
 # tribonacci(2) = 1
 # Scrivere una funzione ricorsiva che dato n, restituisca l'n-esimo numero di Tribonacci
 def tribonacci(n: int):
-    pass
+    if n <= 0:
+        return 0
+    if n == 2:
+        return 1
+    return tribonacci(n-1) + tribonacci(n-2) + tribonacci(n-3)
 
 # ESERCIZIO 17
 # Scrivere una funzione ricorsiva che data una lista di interi, restituisca il massimo
 # La lista non è vuota. Non usare cicli for/while.
 def max_recursive(l: List[int]) -> int:
-    pass
+    if len(l) == 1:
+        return l[0]
+    if l[0] > l[1]:
+        l[1] = l[0]
+    return max_recursive(l[1:])
 
 # ESERCIZIO 18
 # Scrivere una funzione ricorsive che calcola la somma dei numeri da 0 a n (incluso)
 def sum_recursive(n: int) -> int:
-    pass
-
+    if n == 0:
+        return 0
+    return n + sum_recursive(n-1)
 # ESERCIZIO 19
 # Scrivere una funzione ricorsiva che calcoli la potenza di un numero,
 # utilizzando la seguente formula: power_recursive(base, exp) = base * power_recursive(b, exp-1)
 # exp è un intero non negativo. Non potete usare pow(...) o l'operatore **
 def power_recursive(base: int, exp: int) -> int:
-    pass
+    if exp == 0:
+        return 1
+    return base * power_recursive(base,exp-1)
 
 # ESERCIZIO 20
 # Scrivere una funzione ricorsiva che controlla se un numero è un numero primo
 # (controllando che non sia divisibile per tutti i numeri precedenti ad esso).
 # La funzione prende in input il numero n da controllare, ed un divisore d (all'inizio d==2)
 def is_prime_recursive(n: int, d=2) -> bool:
-    pass
+    if n <= 1:
+        return False
+    if d == n:
+        return True
+    if n % d == 0:
+        return False
+    return is_prime_recursive(n,d+1)
 
 # PARTE 4: RIPASSO MATRICI (non richiede ricorsione)
 
 # ESERCIZIO 21
 # Scrivere una funzione che data una matrice di interi, restituisce la matrice trasposta
 # Ad esempio:
-# 5 2 9    ->  5 3
+# 5 2 9    ->  5 3 
 # 3 1 0        2 1
 #              9 0
 def transpose(m : List[List[int]]) -> List[List[int]]:
-    pass
+    if not m or not m[0]:
+        return []
+    righe = len(m)
+    colonne = len(m[0])
+    return [[m[r][c] for r in range (righe)] for c in range(colonne)]
 
 # ESERCIZIO 22
 # Scrivere una funzione che date due matrici, restituisca una matrice
@@ -335,8 +379,26 @@ def transpose(m : List[List[int]]) -> List[List[int]]:
 #     0 1 1        4 2 2       4 3 3
 #     1 1 2        1 2 3       2 3 5
 # Restituire None se le due matrici non possono essere sommate.
+
+def good(A,B): #funzione in piu per snellire, va bene anche dentro l'if.
+    if A and B and len(A) == len(B) and all(
+        len(A[i]) == len(B[i]) for i in range(len(A))
+    ):
+        return True
+    else:
+        return False
+
+
+
 def matrix_matrix_sum(A: List[List[int]], B: List[List[int]]) -> List[List[int]]:
-    pass
+    if good(A,B):
+        H,W = len(A),len(A[0])
+        for y in range(H):
+            for x in range(W):
+                A[y][x] += B[y][x]
+        return A
+    else:
+        return None #non preoccuparti del rigo rosso! funziona!
 
 # ESERCIZIO 23
 # Scrivere una funzione che date due matrici, restituisca una matrice
@@ -347,8 +409,37 @@ def matrix_matrix_sum(A: List[List[int]], B: List[List[int]]) -> List[List[int]]
 #     0 1 1        4 2 2       6  5 3
 #     1 1 2                    11 9 6
 # Restituire None se le due matrici non possono essere moltiplicate.
+
+'''
+Funzione usata per snellire, le condizioni sono:
+- A e B non vuote
+- il numero di colonne di A deve essere uguale
+al numero di colonne di B.
+- tutte le righe di A o di B devono avere la stessa lunghezza
+'''
+
+def is_mul(A,B):
+    return bool(
+        A
+        and B
+        and len(A[0]) > 0
+        and len(B[0]) > 0
+        and all(len(riga) == len(A[0]) for riga in A)
+        and all(len(riga) == len(B[0]) for riga in B)
+        and len(A[0]) == len(B)
+    )
+
+
 def matrix_matrix_mul(A: List[List[int]], B: List[List[int]]) -> List[List[int]]:
-    pass
+    if is_mul(A,B):
+        matrix_mult = [[0 for _ in range(len(B[0]))] for o in range(len(A))]
+        B_T = transpose(B) # faccio la trasposta di B, cosi riutilizzo la funzione di prima ed evito 
+        #passaggi
+        #qui faccio il prodotto scalare, zip accoppia elemento di B ad elemento di B.
+        return [[sum(a*b for a,b in zip(row_a,row_b)) for row_b in B_T] for row_a in A]
+
+    else:
+        return None
 
 # PARTE 5: TORRE DI HANOI E PROBLEMA DELLO ZAINO
 
@@ -372,6 +463,10 @@ def matrix_matrix_mul(A: List[List[int]], B: List[List[int]]) -> List[List[int]]
 # Scrivere una funziona che calcola il numero minimo di mosse necessarie per spostare
 # gli n dischi da uno paletto all’altro.
 def hanoi_moves(n: int) -> int:
+    A = [n for i in range(n)]
+    B,C = [],[]
+    if B != len(C):
+        return 
     pass
 
 # ESERCIZIO 25
