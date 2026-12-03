@@ -4,7 +4,7 @@
 [![Status](https://img.shields.io/badge/Status-In%20sviluppo-brightgreen.svg)]()
 [![Repository](https://img.shields.io/badge/GitHub-PERSICO1851-181717?logo=github)](https://github.com/PERSICO1851/Fondamenti-di-informatica-26-27)
 
-Repository contenente il materiale di studio, le soluzioni dei laboratori, gli esercizi di approfondimento, le simulazioni d'esame pratiche con correzione automatica e i cheatsheet per il corso di **Fondamenti di Informatica / Fondamenti di Programmazione** in **Python**.
+Repository contenente il materiale di studio, le soluzioni dei laboratori, gli esercizi tematici, le simulazioni d'esame pratiche con correzione automatica e i cheatsheet per il corso di **Fondamenti di Informatica / Fondamenti di Programmazione** in **Python**.
 
 ---
 
@@ -16,13 +16,9 @@ Repository contenente il materiale di studio, le soluzioni dei laboratori, gli e
   - [Laboratori](#laboratori)
   - [Esercizi Tematici](#esercizi-tematici)
   - [Simulazioni d'Esame](#simulazioni-desame)
-  - [Esercizi Extra & Notebook](#esercizi-extra--notebook)
   - [Cheatsheet](#cheatsheet)
 - [Requisiti e Configurazione](#-requisiti-e-configurazione)
 - [Come Eseguire i File e i Test](#-come-eseguire-i-file-e-i-test)
-  - [Esecuzione degli Script e Laboratori](#esecuzione-degli-script-e-laboratori)
-  - [Esecuzione dei Test delle Simulazioni](#esecuzione-dei-test-delle-simulazioni)
-  - [Apertura dei Notebook Jupyter](#apertura-dei-notebook-jupyter)
 - [Autore](#-autore)
 
 ---
@@ -36,6 +32,7 @@ Il corso introduce ai principi fondamentali dell'informatica e alla programmazio
 - Strutture dati sequenziali e associative: liste, tuple, insiemi (`set`) e dizionari (`dict`).
 - Tecniche di List, Dict e Set Comprehension.
 - Input/Output su file (`.txt`, `.csv`) con gestione delle codifiche.
+- Elaborazione di immagini e strutture dati annidate.
 - Algoritmi di ricerca, filtro e ordinamento personalizzato.
 - Test-driven development, debugging e lettura dei traceback.
 
@@ -44,61 +41,43 @@ Il corso introduce ai principi fondamentali dell'informatica e alla programmazio
 ## 🗂️ Struttura del Repository
 
 ```text
-Simulazione01-test/
+Fondamenti 26-27 python/
 │
-├── laboratiorio 2/
-│   └── lab2.py                     # Errori, traceback, if/else, cicli, funzioni e stringhe
+├── Laboratori/
+│   ├── laboratiorio 2/                 # Errori, traceback, if/else, cicli, funzioni e stringhe
+│   ├── laboratorio3/                   # Test, debugging, manipolazione stringhe e liste + notebook docente
+│   ├── Laboratorio 4/                  # Tuple, insiemi, liste, dizionari e algoritmi di ordinamento
+│   ├── Laboratorio5/                   # Comprehension, frequenze parole e parsing testo
+│   ├── Laboratorio06_MZ_studenti/      # Esercitazione di laboratorio 6
+│   └── Laboratorio7_ricorsione_Studenti/ # Esercitazione di laboratorio 7 sulla ricorsione
 │
-├── laboratorio3/
-│   ├── lab3.py                     # Test, debugging, manipolazione stringhe e liste
-│   └── Laboratorio03_DOCENTE_FINALE.ipynb # Notebook di supporto del docente
+├── Esercizi_Tematici/
+│   ├── 05-dizionari/                   # Esercizi svolti, tracce e soluzioni sui dizionari
+│   ├── 06-file/                        # Lettura/scrittura file (.txt, .csv) e cartella ripasso/
+│   ├── Raccolta_Esercizi_ricorsione/   # Raccolta di esercizi sulla ricorsione
+│   └── Esercizi_Extra/                 # Notebook interattivi su collezioni, cicli e input utente
 │
-├── Laboratorio 4/
-│   └── lab4.py                     # Tuple, insiemi, liste, dizionari e algoritmi di ordinamento
-│
-├── 05-dizionari/
-│   ├── esercizi_persico.py         # Soluzioni ed esercizi svolti sui dizionari con test colorati
-│   ├── esercizi_raw.py             # Traccia iniziale degli esercizi sui dizionari
-│   ├── soluzioni.py                # Soluzioni di riferimento
-│   └── soluzioni_alt.py            # Implementazioni alternative e ottimizzazioni
-│
-├── Laboratorio5/
-│   ├── Laboratorio05.py            # Comprehension, frequenze parole e parsing testo
-│   └── *.txt                       # Dataset di testo (frequenti, parole, tabelle, ecc.)
-│
-├── 06-file/
-│   ├── esercizi_persico.py         # Esercizi completi di lettura, elaborazione e scrittura file
-│   ├── esercizi-raw.py             # Traccia di partenza per gli esercizi I/O su file
-│   ├── soluzioni.py / soluzioni_alt.py # Soluzioni standard e varianti
-│   ├── test.py                     # Script di collaudo rapido
-│   ├── ripasso/                    # Approfondimenti ed esercizi riassuntivi
-│   └── file0*.txt / file0*.csv     # File di input e test di formato testo e CSV
-│
-├── simulazione_1/
-│   ├── program.py                  # Implementazione delle funzioni richieste (func1-func6)
-│   ├── grade.py                    # Correttore automatico con punteggi su base 30
-│   ├── testlib.py                  # Modulo di supporto per i test unitari
-│   ├── grade.csv                   # Report dei punteggi assegnati dal correttore
-│   └── README.md                   # Istruzioni e regolamento della simulazione 1
-│
-├── esercizi_prova_simulazione2/
-│   ├── program.py                  # Risoluzione della seconda simulazione (esA, esB)
-│   ├── grade.py                    # Correttore automatico per la simulazione 2
-│   ├── testlib.py                  # Framework di test per esA ed esB
-│   ├── esA/ e esB/                 # File di test e directory di input/output
-│   └── grade.csv                   # Punteggio finale della simulazione 2
-│
-├── esercizi_prova_simulazione2_raw/ # Copia vergine per rieseguire la simulazione 2 da zero
-│
-├── Esercizi_Extra/
-│   └── 1/
-│       └── esercizi.ipynb          # Notebook interattivo su collezioni, cicli e input utente
+├── Simulazioni/
+│   ├── simulazione_1/                  # Simulazione 1 (func1-func6) con grade.py
+│   ├── simulazione 2/                  # Simulazione 2 (func4, func5, txt) con grade.py
+│   ├── SIM2_11Nov26/                   # Simulazione 2 (sessione 11 Nov 2026)
+│   ├── esercizi_prova_simulazione2/    # Prova simulazione 2 (esA, esB) con grade.py
+│   ├── esercizi_prova_simulazione2_raw/# Copia vergine per rieseguire la prova simulazione 2
+│   ├── esercitazionesim3/              # Esercitazione simulazione 3
+│   ├── Prova2_Simulazione3/            # Prova 2 - Simulazione 3
+│   ├── 2024-11-15-ACSAI/               # Tema d'esame ACSAI (15/11/2024)
+│   ├── 2024-11-16-TEL/                 # Tema d'esame TEL (16/11/2024)
+│   ├── 2024-11-27-iac/                 # Tema d'esame IAC (27/11/2024)
+│   ├── 2024-11-27-iac_completo/        # Tema d'esame IAC completo (27/11/2024)
+│   ├── 2025-02-17-MZ-ACSAI/            # Tema d'esame MZ-ACSAI (17/02/2025)
+│   ├── Sim_immaginiACSAI/              # Simulazione su elaborazione immagini (ACSAI)
+│   └── Sim_immaginiFDP/                # Simulazione su elaborazione immagini (FDP)
 │
 ├── cheetsheets/
 │   └── Cheatsheet_Python_Fondamenti_Lezioni_0-4.docx # Dispensa riassuntiva di sintassi
 │
-├── grade.csv                       # Registro valutazioni dei test
-└── README.md                       # Questo file
+├── grade.csv                           # Registro valutazioni dei test
+└── README.md                           # Questo file
 ```
 
 ---
@@ -109,47 +88,41 @@ Simulazione01-test/
 
 I laboratori contengono esercizi pratici organizzati spesso a celle interattive (`# %%`) compatibili con l'estensione Python per **VS Code** o l'editor **Spyder**:
 
-- **Laboratorio 2 (`laboratiorio 2/lab2.py`)**:
+- **Laboratorio 2 (`Laboratori/laboratiorio 2/lab2.py`)**:
   - Analisi e lettura degli errori (*Traceback*).
   - Condizionali ed iterazioni (`somma_cifre`, `bin_str_to_dec`, `cubic_root`, `even_minus_odd`, `check_date`, `strip_spazi`).
-- **Laboratorio 3 (`laboratorio3/`)**:
+- **Laboratorio 3 (`Laboratori/laboratorio3/`)**:
   - Tecniche di test e debug con asserzioni e funzioni di supporto (`check_test`, `print_test`).
-  - Manipolazione avanzata di stringhe, liste, sottoliste e slicing.
-- **Laboratorio 4 (`Laboratorio 4/lab4.py`)**:
+  - Manipolazione avanzata di stringhe, liste, sottoliste e slicing + notebook di supporto del docente.
+- **Laboratorio 4 (`Laboratori/Laboratorio 4/lab4.py`)**:
   - Strutture dati: tuple, insiemi e dizionari (`dict`).
-  - Funzioni di intersezione, aggregazione e conteggio frequenze.
-  - Criteri di ordinamento senza l'uso di lambda o comprehension.
-- **Laboratorio 5 (`Laboratorio5/`)**:
+  - Funzioni di intersezione, aggregazione, conteggio frequenze e ordinamento.
+- **Laboratorio 5 (`Laboratori/Laboratorio5/`)**:
   - List & Dict Comprehension applicate a filtri e trasformazioni.
   - Pulizia del testo da caratteri non alfanumerici e calcolo di frequenze di parole (`word_frequency`).
+- **Laboratorio 6 (`Laboratori/Laboratorio06_MZ_studenti/`)**:
+  - Esercitazione pratica di laboratorio 6.
+- **Laboratorio 7 (`Laboratori/Laboratorio7_ricorsione_Studenti/`)**:
+  - Esercitazione pratica di laboratorio 7 dedicata alla ricorsione.
 
 ### Esercizi Tematici
 
-- **05 - Dizionari (`05-dizionari/`)**:
-  - Manipolazione avanzata di mappe chiave-valore.
-  - Raggruppamento per categorie, inversioni di dizionari, aggregazioni e conteggi.
-- **06 - File e I/O (`06-file/`)**:
-  - Apertura in modalità lettura (`r`) e scrittura (`w`, `a`) con blocco `with`.
-  - Elaborazione riga per riga di file di testo (`.txt`) e file tabellari con separatori (`.csv`).
-  - Parsing di record, conversioni di tipo e formattazione dell'output.
+- **05 - Dizionari (`Esercizi_Tematici/05-dizionari/`)**:
+  - Manipolazione avanzata di mappe chiave-valore: raggruppamenti, inversioni, aggregazioni e conteggi (`esercizi_persico.py`, `esercizi_raw.py`, `soluzioni.py`, `soluzioni_alt.py`).
+- **06 - File e I/O (`Esercizi_Tematici/06-file/`)**:
+  - Lettura (`r`) e scrittura (`w`, `a`) con `with`, elaborazione di file `.txt` e `.csv`, più cartella `ripasso/`.
+- **Ricorsione (`Esercizi_Tematici/Raccolta_Esercizi_ricorsione/`)**:
+  - Raccolta dedicata di esercizi sulla programmazione ricorsiva.
+- **Esercizi Extra (`Esercizi_Tematici/Esercizi_Extra/`)**:
+  - Notebook Jupyter (`esercizi.ipynb`) con problemi progressivi su collezioni, cicli e input utente.
 
 ### Simulazioni d'Esame
 
-Le cartelle di simulazione riproducono fedelmente l'ambiente d'esame universitario al calcolatore con valutazione automatizzata:
+La cartella `Simulazioni/` raccoglie le simulazioni d'esame e i temi passati con correzione automatica (`grade.py` / `testlib.py`):
 
-1. **Simulazione 1 (`simulazione_1/`)**:
-   - 6 funzioni indipendenti (`func1` – `func6`) con vincoli su mutabilità delle strutture (modifiche *in-place*), casi limite (collezioni vuote, duplicati) e rispetto dei tipi di ritorno.
-   - Punteggio calcolato da `grade.py` con soglia minima di 18/30.
-2. **Simulazione 2 (`esercizi_prova_simulazione2/`)**:
-   - Esercizi strutturati su file I/O e logica complessa:
-     - **Es. A**: conteggio totale parole in file, estrazione parole uniche in ordine alfabetico e scrittura su file destinazione.
-     - **Es. B**: elaborazione avanzata di matrici e strutture dati annidate.
-   - Presenza della directory `esercizi_prova_simulazione2_raw/` per potersi ri-esercitare su un template pulito.
-
-### Esercizi Extra & Notebook
-
-- **`Esercizi_Extra/1/esercizi.ipynb`**:
-  - Notebook Jupyter con problemi progressivi: liste di elementi, cicli con input da terminale, validazione dei dati e stampe tabellari formattate.
+- **Simulazioni del corso**: `simulazione_1/`, `simulazione 2/`, `SIM2_11Nov26/`, `esercizi_prova_simulazione2/` (con copia pulita `esercizi_prova_simulazione2_raw/`), `esercitazionesim3/`, `Prova2_Simulazione3/`.
+- **Temi d'esame passati**: `2024-11-15-ACSAI/`, `2024-11-16-TEL/`, `2024-11-27-iac/`, `2024-11-27-iac_completo/`, `2025-02-17-MZ-ACSAI/`.
+- **Simulazioni su immagini**: `Sim_immaginiACSAI/`, `Sim_immaginiFDP/`.
 
 ### Cheatsheet
 
@@ -162,17 +135,8 @@ Le cartelle di simulazione riproducono fedelmente l'ambiente d'esame universitar
 
 - **Python 3.10 o superiore** (consigliato Python 3.11 / 3.12 / 3.13).
 - **Editor consigliato**:
-  - [Visual Studio Code](https://code.visualstudio.com/) con estensioni:
-    - *Python* (`ms-python.python`)
-    - *Jupyter* (`ms-toolsai.jupyter`)
+  - [Visual Studio Code](https://code.visualstudio.com/) con estensioni *Python* (`ms-python.python`) e *Jupyter* (`ms-toolsai.jupyter`).
   - Oppure [Spyder IDE](https://www.spyder-ide.org/) / [PyCharm](https://www.jetbrains.com/pycharm/).
-
-Per clonare il repository:
-
-```bash
-git clone https://github.com/PERSICO1851/Fondamenti-di-informatica-26-27.git
-cd Fondamenti-di-informatica-26-27
-```
 
 ---
 
@@ -180,33 +144,25 @@ cd Fondamenti-di-informatica-26-27
 
 ### Esecuzione degli Script e Laboratori
 
-Tutti gli script possono essere eseguiti direttamente da terminale:
-
 ```bash
 # Esempio per Laboratorio 2
-python3 "laboratiorio 2/lab2.py"
+python3 "Laboratori/laboratiorio 2/lab2.py"
 
 # Esempio per Laboratorio 5
-cd Laboratorio5
+cd Laboratori/Laboratorio5
 python3 Laboratorio05.py
 
 # Esempio per il modulo Dizionari
-python3 05-dizionari/esercizi_persico.py
+python3 Esercizi_Tematici/05-dizionari/esercizi_persico.py
 ```
 
-Nei file con suddivisione a celle (`# %%`), è possibile aprire il file in VS Code o Spyder ed eseguire singole celle con la combinazione `Shift + Enter` o cliccando sul pulsante **Run Cell**.
+Nei file con suddivisione a celle (`# %%`), è possibile aprire il file in VS Code o Spyder ed eseguire singole celle con `Shift + Enter` o **Run Cell**.
 
 ### Esecuzione dei Test delle Simulazioni
 
-Per verificare la correttezza del proprio codice tramite il correttore automatico:
-
 ```bash
-# Simulazione 1
-cd simulazione_1
-python3 grade.py
-
-# Simulazione 2
-cd ../esercizi_prova_simulazione2
+# Esempio: Simulazione 1
+cd Simulazioni/simulazione_1
 python3 grade.py
 ```
 
@@ -214,12 +170,11 @@ Il correttore assegnerà i punteggi per ogni test superato e aggiornerà il risp
 
 ### Apertura dei Notebook Jupyter
 
-Per consultare o svolgere i notebook:
-
 ```bash
-jupyter notebook Esercizi_Extra/1/esercizi.ipynb
+jupyter notebook Esercizi_Tematici/Esercizi_Extra/1/esercizi.ipynb
 ```
-*(In alternativa, aprire il file `.ipynb` direttamente all'interno dell'interfaccia di VS Code).*
+
+*(In alternativa, aprire il file `.ipynb` direttamente all'interno di VS Code).*
 
 ---
 
