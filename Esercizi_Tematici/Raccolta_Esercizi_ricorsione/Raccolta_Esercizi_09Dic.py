@@ -463,11 +463,9 @@ def matrix_matrix_mul(A: List[List[int]], B: List[List[int]]) -> List[List[int]]
 # Scrivere una funziona che calcola il numero minimo di mosse necessarie per spostare
 # gli n dischi da uno paletto all’altro.
 def hanoi_moves(n: int) -> int:
-    A = [n for i in range(n)]
-    B,C = [],[]
-    if B != len(C):
-        return 
-    pass
+    if n <= 0:
+        return 0
+    return 2 * hanoi_moves(n-1) + 1
 
 # ESERCIZIO 25
 # Scrivere una funzione che risolve il problema dello zaino.
@@ -479,7 +477,19 @@ def hanoi_moves(n: int) -> int:
 # tale che la somma dei pesi sia minore o uguale a W e il valore totale (in euro)
 # sia il massimo possibile
 def knapsack(l: List[Tuple[int, int]], W: int) -> int:
-    pass
+
+    def fgh(i,cap):
+        if i == len(l) or cap <= 0:
+            return 0
+        w,v = l[i]
+        senza_oggetto = fgh(i+1,cap)
+        if w <= cap:
+            con_oggetto = v + fgh(i+1,cap-w)
+            return max(senza_oggetto,con_oggetto)
+        return senza_oggetto
+    return fgh(0,W)
+
+
 
 
 def test_aggiuntivi():
