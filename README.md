@@ -118,7 +118,7 @@ I laboratori contengono esercizi pratici organizzati spesso a celle interattive 
 
 ### Simulazioni d'Esame
 
-La cartella `Simulazioni/` raccoglie le simulazioni d'esame e i temi passati con correzione automatica (`grade.py` / `testlib.py`):
+La cartella `Simulazioni/` raccoglie le simulazioni d'esame e i temi passati con correzione automatica (`grade.py` / `testlib.py`). Ogni esercitazione include anche una copia pulita `program.vuoto.py` (priva delle soluzioni) per poter rieseguire gli esercizi da zero:
 
 - **Simulazioni del corso**: `simulazione_1/`, `simulazione 2/`, `SIM2_11Nov26/`, `esercizi_prova_simulazione2/` (con copia pulita `esercizi_prova_simulazione2_raw/`), `esercitazionesim3/`, `Prova2_Simulazione3/`.
 - **Temi d'esame passati**: `2024-11-15-ACSAI/`, `2024-11-16-TEL/`, `2024-11-27-iac/`, `2024-11-27-iac_completo/`, `2025-02-17-MZ-ACSAI/`.
